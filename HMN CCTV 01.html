@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Template Toko CCTV — (Editable)</title>
+  <style>
+    /* Simple, editable CSS. Ganti sesuai kebutuhan. */
+    :root{--accent:#0b76ef;--muted:#666}
+    body{font-family:Inter, system-ui, Arial, sans-serif;margin:0;background:#f7f8fb;color:#111}
+    .container{max-width:1100px;margin:24px auto;padding:0 18px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .logo{font-weight:700;font-size:20px;color:var(--accent)}
+    nav a{margin-left:14px;color:var(--muted);text-decoration:none}
+    .hero{background:#fff;padding:28px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);display:flex;gap:20px;align-items:center}
+    .hero .left{flex:1}
+    .hero h1{margin:0 0 8px 0;font-size:24px}
+    .hero p{margin:0;color:var(--muted)}
+    .btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:20px}
+    .card{background:#fff;padding:14px;border-radius:10px;box-shadow:0 4px 12px rgba(16,24,40,0.04)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .card h3{margin:10px 0 6px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    footer{margin-top:28px;padding:14px;color:var(--muted);text-align:center}
+    .controls{display:flex;gap:8px;align-items:center}
+    .chip{background:#eef4ff;padding:6px 8px;border-radius:8px;font-size:13px;color:var(--accent)}
+    .hidden{display:none}
+    /* simple responsive */
+    @media (max-width:600px){.hero{flex-direction:column;align-items:flex-start}.card img{height:120px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="logo" contenteditable="true">HMN CCTV</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <nav>
+          <a href="#" contenteditable="true">Beranda</a>
+          <a href="#products" contenteditable="true">Produk</a>
+          <a href="#contact" contenteditable="true">Kontak</a>
+        </nav>
+        <div class="controls">
+          <button id="toggleEdit" class="btn">Keluar Mode Edit</button>
+          <button id="exportBtn" class="btn" style="background:#22c55e">Download HTML</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="left">
+        <h1 contenteditable="true">Solusi Keamanan Kamera CCTV Berkualitas</h1>
+        <p contenteditable="true">Penjualan dan Pemasangan CCTV untuk segala kebutuhan, Untuk keamanan Kantor, Gudang, Toko, Rumah, Kebun DLL</p>
+        <div style="margin-top:12px">
+          <a href="#contact" class="btn">Hubungi Sekarang</a>
+        </div>
+      </div>
+      <div style="width:320px;">
+        <img src="https://drive.google.com/file/d/1PqulNDETsNMmygXmh5mWdM7q8-DNQDvRPA/view?usp=sharing" alt="banner" style="width:100%;border-radius:8px;">
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+      <div class="chip" contenteditable="true">Garansi kerusakan barang dan garansi perawatan, panduan cara pakai sampai bisa</div>
+      <div class="chip" contenteditable="true">Penjualan Online &amp; Offline Juga melayani pemasangan&nbsp;</div>
+      <div class="chip" contenteditable="true">Layanan 24 jam&nbsp;</div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 contenteditable="true">Katalog Produk</h2>
+        <div>
+          <button id="addProduct" class="btn" style="background:#f59e0b">Tambah Produk</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid">
+        <!-- contoh kartu produk; duplikasi akan dibuat lewat JS -->
+        <div class="card product-card" data-id="template" style="display:none">
+          <img src="https://via.placeholder.com/400x240?text=Foto+Produk" alt="produk" contenteditable="true">
+          <h3 contenteditable="true">Nama Produk</h3>
+          <p contenteditable="true">Deskripsi singkat produk. Spesifikasi: Resolusi, Night Vision, Kabel/ Wireless.</p>
+          <p style="font-weight:700" contenteditable="true">Rp 0</p>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a href="#" class="btn">Beli</a>
+            <a href="#" class="btn" style="background:#6b7280">Detail</a>
+          </div>
+        </div>
+
+        <!-- dua contoh kosong untuk tampilan awal -->
+        <div class="card">
+          <img src="https://via.placeholder.com/400x240?text=CCTV+1" alt="produk">
+          <h3 contenteditable="true">CCTV SIMCARD SOLAR PANEL PAKET LENGKAP UNTUK KEBUN SAWIT, KARET, KAKAU, ALPOKAT. DLL</h3>
+          <p contenteditable="true">CCTV Untuk perkebunan tanpa wifi tanpa listrik, tempel langsung online dari handphone, dbisa di pantau dari mana saja&nbsp;</p>
+          <p style="font-weight:700" contenteditable="true">Rp 1.160,000</p>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a href="#" class="btn">Beli</a>
+            <a href="#" class="btn" style="background:#6b7280">Detail</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://via.placeholder.com/400x240?text=CCTV+2" alt="produk">
+          <h3 contenteditable="true">CCTV SIMCARD SOLAR PANEL, BISA BERPUTAR 360% UNTUK PERKEBUNAN DENGAN JENIS TANAMAN RENDAH, CABAI, SEMANGKA, MELON, DLL&nbsp;</h3>
+          <p contenteditable="true">CCTV Untuk perkebunan tanpa wifi tanpa listrik, tempel langsung online dari handphone, dbisa di pantau dari mana saja&nbsp;</p>
+          <p style="font-weight:700" contenteditable="true">Rp 1.220.000</p>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a href="#" class="btn">Beli</a>
+            <a href="#" class="btn" style="background:#6b7280">Detail</a>
+          </div>
+        </div>
+
+      <div class="card product-card" style="display: none;">
+          <img src="https://via.placeholder.com/400x240?text=Produk+Baru" alt="produk" contenteditable="true">
+          <h3 contenteditable="true">Nama Produk</h3>
+          <p contenteditable="true">Deskripsi singkat produk. Spesifikasi: Resolusi, Night Vision, Kabel/ Wireless.</p>
+          <p style="font-weight:700" contenteditable="true">Rp 0</p>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a href="#" class="btn">Beli</a>
+            <a href="#" class="btn" style="background:#6b7280">Detail</a>
+          </div>
+        </div><div class="card product-card" style="display: block;">
+          <img src="https://via.placeholder.com/400x240?text=Produk+Baru" alt="produk" contenteditable="true">
+          <h3 contenteditable="true"></h3>
+          <p contenteditable="true">Deskripsi singkat produk. Spesifikasi: Resolusi, Night Vision, Kabel/ Wireless.</p>
+          <p style="font-weight:700" contenteditable="true">Rp 0</p>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a href="#" class="btn">Beli</a>
+            <a href="#" class="btn" style="background:#6b7280">Detail</a>
+          </div>
+        </div></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:28px;background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.04)">
+      <h3 contenteditable="true">Hubungi Kami</h3>
+      <p contenteditable="true">Isi form di bawah atau hubungi via WhatsApp / Telepon untuk konsultasi pemasangan.</p>
+
+      <form id="contactForm" onsubmit="return false" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <input placeholder="Nama" required="" style="padding:10px;border-radius:8px;border:1px solid #ddd" contenteditable="true">
+        <input placeholder="Telepon / WA" required="" style="padding:10px;border-radius:8px;border:1px solid #ddd">
+        <input placeholder="Email (opsional)" style="padding:10px;border-radius:8px;border:1px solid #ddd">
+        <input placeholder="Lokasi (kota)" style="padding:10px;border-radius:8px;border:1px solid #ddd">
+        <textarea placeholder="Pesan" style="grid-column:1/3;padding:10px;border-radius:8px;border:1px solid #ddd" rows="4"></textarea>
+        <button class="btn" style="grid-column:1/3;justify-self:start">Kirim</button>
+      </form>
+    </section>
+
+    <footer>
+      <div contenteditable="true">© 2025 HMN CCTV —Tuban Jatim | 085646844991 | yonohmn@gmail.com</div>
+    </footer>
+  </div>
+
+  <script>
+    // Fitur edit: toggle konteneditable seluruh elemen
+    const toggleBtn = document.getElementById('toggleEdit')
+    let editing = false
+    toggleBtn.addEventListener('click', ()=>{
+      editing = !editing
+      toggleBtn.textContent = editing ? 'Keluar Mode Edit' : 'Masuk Mode Edit'
+      document.querySelectorAll('[contenteditable]').forEach(el=> el.contentEditable = editing)
+      // show/hide product template
+      document.querySelectorAll('.product-card').forEach(c=> c.style.display = editing ? 'none' : 'none')
+    })
+
+    // Tambah produk: kloning kartu template
+    document.getElementById('addProduct').addEventListener('click', ()=>{
+      const tpl = document.querySelector('.product-card')
+      const clone = tpl.cloneNode(true)
+      clone.removeAttribute('data-id')
+      clone.style.display = 'block'
+      // set default image placeholder
+      const img = clone.querySelector('img')
+      img.src = 'https://via.placeholder.com/400x240?text=Produk+Baru'
+      document.getElementById('productGrid').appendChild(clone)
+    })
+
+    // Export: download current HTML (sederhana)
+    document.getElementById('exportBtn').addEventListener('click', ()=>{
+      const doctype = '<!doctype html>'
+      const content = doctype + '\n' + document.documentElement.outerHTML
+      const blob = new Blob([content], {type:'text/html'})
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = 'toko-cctv.html'
+      a.click()
+      URL.revokeObjectURL(url)
+    })
+
+    // Small enhancement: allow inline images to be changed by dragging URL
+    document.addEventListener('dblclick', (e)=>{
+      if(e.target.tagName === 'IMG'){
+        const url = prompt('Ganti URL gambar (biarkan kosong untuk batal):', e.target.src)
+        if(url) e.target.src = url
+      }
+    })
+
+    // Note: this is a static editable template. Untuk fungsi backend (keranjang, pembayaran, penyimpanan), hubungkan ke server / CMS.
+  </script>
+
+
+</body></html>
